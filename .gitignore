@@ -1,0 +1,7 @@
+# build output (created by build.ps1) - upload dist\* to GitHub "Releases" instead of committing it
+build/
+dist/
+app/bin/
+app/obj/
+*.user
+.vs/

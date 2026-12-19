@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>EVAControl</AssemblyName>
+    <RootNamespace>EvaControl</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>EVA Control</Product>
+    <Description>Unofficial control program for the Wraith EVA headset</Description>
+    <ApplicationIcon>eva.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Only x64 is built and tested (the sound module is x64). -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- The WebView2 package also carries a WPF control we don't use; its WindowsBase reference is harmless. -->
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <!-- A tray app: one small background GC is plenty and keeps memory low. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <!-- The interface (HTML/CSS/JS, font, images) is copied next to the exe as ui\ -->
+  <ItemGroup>
+    <Content Include="..\ui\**\*" Exclude="..\ui\**\*Zone.Identifier" LinkBase="ui" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
